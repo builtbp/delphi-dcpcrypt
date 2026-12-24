@@ -65,6 +65,11 @@ type
 {******************************************************************************}
 implementation
 {$R-}{$Q-}
+{$IFDEF CONDITIONALEXPRESSIONS}
+  {$IF CompilerVersion >= 24.0}
+    {$WARN COMBINING_SIGNED_UNSIGNED64 OFF}
+  {$IFEND}
+{$ENDIF}
 
 function SwapDWord(a: int64): int64;
 begin
